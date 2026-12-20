@@ -1,0 +1,5 @@
+# Asset provenance
+
+The terrain, vegetation, buildings, water, animated figures, markers and lighting are generated in [Atlas.swift](../Sources/Atlas.swift) using original geometry and Metal shader code. The butterfly mark and portrait drawings are SwiftUI paths in [Theme.swift](../Sources/Theme.swift). [Icon.swift](../Tools/Icon.swift) builds the application icon from the same artwork. Names are assembled from the local lists in the simulation. The morning data was produced by the included experiment runner.
+
+Apple's fonts, symbol images and named feedback sounds are referenced through system APIs at runtime. No font, SF Symbols distribution, sampled sound library, commercial game asset or other third-party art is copied into the app. The signed bundle uses Apple system frameworks. The optional walkthrough script calls a locally installed ffmpeg executable. It does not redistribute ffmpeg. External articles listed in the research notes informed design choices. Their figures, datasets and code are not included.

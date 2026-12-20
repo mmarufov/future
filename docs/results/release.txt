@@ -1,0 +1,13 @@
+Fracture.app/Contents/Info.plist: OK
+Fracture.app: replacing existing signature
+Fracture.app: valid on disk
+Fracture.app: satisfies its Designated Requirement
+Built Fracture.app
+Fracture.app: valid on disk
+Fracture.app: satisfies its Designated Requirement
+Identifier=local.fracture.valley
+Format=app bundle with Mach-O thin (arm64)
+Signature=adhoc
+Fracture.app/Contents/MacOS/Fracture: Mach-O 64-bit executable arm64
+PASS standalone Fracture.app • 1024 recipes • trial #710 • 580/591 • 670 living contrasts • Mae Bell provenance • Metal 1279167 bytes
+PASS fresh copy outside build tree with only system libraries

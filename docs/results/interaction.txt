@@ -1,0 +1,17 @@
+PASS diaries and provenance including all edges on sampled graph paths, trial #710
+PASS coalesced seeks, accelerated dual playback, family pinning, autosave reopening and rewound fork
+PASS play, pause, unchanged census and both lighting toggles
+PASS rail from Y63 back to Y20
+PASS resident, bookmark, family tree and back navigation
+PASS editor detour, shared prefix, untouched control and synchronized step
+PASS archive selection, autosave and paired restoration
+PASS play, pause, unchanged census and both lighting toggles
+PASS rail from Y63 back to Y20
+PASS resident, bookmark, family tree and back navigation
+PASS editor detour, shared prefix, untouched control and synchronized step
+PASS archive selection, autosave and paired restoration
+PASS play, pause, unchanged census and both lighting toggles
+PASS rail from Y63 back to Y20
+PASS resident, bookmark, family tree and back navigation
+PASS editor detour, shared prefix, untouched control and synchronized step
+PASS archive selection, autosave and paired restoration

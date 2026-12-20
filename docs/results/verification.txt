@@ -1,0 +1,26 @@
+PASS matched no-op | split | nested rewind | immutable snapshots | eviction | save/restore | corruption | 12 parallel seeks | 32 nested forks
+PASS seed 0 range 300...679, end 676, records 44293, discoveries 12
+PASS seed 1 range 300...708, end 598, records 43586, discoveries 12
+PASS seed 2 range 300...686, end 631, records 40659, discoveries 12
+PASS seed 42 range 300...727, end 670, records 42599, discoveries 12
+PASS seed 99 range 300...692, end 660, records 42899, discoveries 12
+PASS seed 731 range 300...698, end 664, records 46337, discoveries 12
+PASS seed 2026 range 300...668, end 668, records 42668, discoveries 12
+PASS seed 999999 range 300...703, end 645, records 41865, discoveries 11
+PASS seed 18446744073709551615 range 300...728, end 628, records 44708, discoveries 12
+event digest 64e3b710be62245829acdc6e6da7fac639ac3c4f8dce7bcb2c7c89dd58a341a2
+PASS two independent processes
+PASS 24 paired reruns with inherited changes, 1 vs 4 workers, altered measurement rejected
+PASS living census, scope separation, Pareto membership and ties
+PASS pause, resume, cancellation, gap recovery, clock, resident memory, write failure, malformed archives
+PASS report byte cap and app replay of six featured discoveries plus two nested trials
+PASS ten interventions, local route isolation and 50-year same-route control
+PASS seed 0, year 300, population 665, 17576 lessons, 41 joint workshops, 1284 partnerships
+PASS seed 1, year 300, population 691, 17566 lessons, 41 joint workshops, 1309 partnerships
+PASS seed 2, year 300, population 668, 16446 lessons, 34 joint workshops, 1299 partnerships
+PASS seed 3, year 300, population 681, 17753 lessons, 46 joint workshops, 1327 partnerships
+PASS seed 4, year 300, population 612, 16691 lessons, 48 joint workshops, 1300 partnerships
+PASS seed 5, year 300, population 659, 18808 lessons, 40 joint workshops, 1260 partnerships
+PASS seed 6, year 300, population 670, 18088 lessons, 49 joint workshops, 1294 partnerships
+PASS seed 7, year 300, population 607, 17638 lessons, 39 joint workshops, 1316 partnerships
+PASS  1024 independent paired reruns from seed 731 in 101.23 s

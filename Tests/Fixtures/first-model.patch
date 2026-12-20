@@ -1,0 +1,89 @@
+--- Simulation.swift
++++ Simulation.swift
+@@ -126 +126 @@
+-        var detour: Int?, drought: Int?
++        var forced: Int?, drought: Int?
+@@ -129 +129 @@
+-            case .detour(let id, _): detour = id
++            case .detour(let id, _): forced = id
+@@ -130,0 +131 @@
++            case .vocation(let id, _): forced = id
+@@ -141 +142 @@
+-            if id == detour, case .detour(_, let d) = action { dest = d }
++            if id == forced, case .detour(_, let d) = action { dest = d }
+@@ -143,2 +143,0 @@
+-            let slot = draw(id, 23, 24) / 2 + ((18...40).contains(p.age(year)) && draw(id,25) < 78 ? 12 : 0)
+-            let crossing = bridge && ((p.home == 1 && dest == 4) || (p.home == 4 && dest == 1))
+@@ -146,3 +145 @@
+-            people[id]!.routeOrigin = p.home
+-            people[id]!.marketSlot = slot + 1
+-            people[id]!.routeEvent = id == detour ? intervention : crossing ? bridgeEvent : nil
++            let slot = draw(id, 23, 24)
+@@ -160 +157 @@
+-                let event = (detour == a || detour == b) ? intervention : nil
++                let event = (forced == a || forced == b) && eventsForRoute(action) ? intervention : nil
+@@ -171,0 +169,5 @@
++    private func eventsForRoute(_ action: Intervention?) -> Bool {
++        if case .detour = action { return true }
++        return false
++    }
++
+@@ -244,0 +247,2 @@
++        let bridgeUsed = (p.home == 1 && d == 4) || (p.home == 4 && d == 1) ||
++                         (q.home == 1 && d == 4) || (q.home == 4 && d == 1)
+@@ -247,2 +251,2 @@
+-            let origins = introduced ? [event] : [p.routeEvent, q.routeEvent, p.homeEvent, q.homeEvent, p.birthEvent, q.birthEvent]
+-            let place = introduced ? "By introduction" : "At the \(districts[d].name) market in slot \(p.marketSlot!)"
++            let origins = introduced ? [event] : [event, p.homeEvent, q.homeEvent, p.birthEvent, q.birthEvent, bridgeUsed && event == nil ? bridgeEvent : nil]
++            let place = introduced ? "By introduction" : "At the \(districts[d].name) market"
+@@ -252,3 +255,0 @@
+-        } else if let source = event ?? p.routeEvent ?? q.routeEvent {
+-            meeting = emit(.meeting, "A bond deepened", "\(p.name) and \(q.name) met again. Friendship strength reached \(strength).",
+-                           [a,b], d, [p.friendshipEvents[b], source])
+@@ -261 +262 @@
+-           draw(a,31,100,b) < 58 + strength / 3 {
++           draw(a,31,100,b) < 44 + strength / 3 {
+@@ -292,16 +292,0 @@
+-        // An independent enterprise needs partners, tools, capital and a
+-        // market with room. Both founders pay from their personal balances.
+-        if (p.job == .maker && q.job == .merchant || p.job == .merchant && q.job == .maker),
+-           p.wealth >= 48 && q.wealth >= 48, p.ambition + q.ambition > 112,
+-           districts[d].forest >= 15, districts[d].workshops < districts[d].housing / 9,
+-           draw(a,35,100,b) < 20 + strength / 2 {
+-            let proof = emit(.building, "A partnership in \(districts[d].name)",
+-                             "\(p.name) and \(q.name) each invested 48 coins to open a workshop. It used 5 woodland units.",
+-                             [a,b], d, [meeting, p.jobEvent, q.jobEvent, p.grantEvent, q.grantEvent])
+-            districts[d].workshopEvent = proof
+-            districts[d].workshops += 1
+-            districts[d].forest -= 5
+-            p.wealth -= 48
+-            q.wealth -= 48
+-            spent += 96
+-        }
+@@ -376 +361 @@
+-                        let inputs: [Int?] = [p.birthEvent, p.studyEvent, age == 18 ? educationEvent : nil, age == 18 ? district.schoolEvent : nil, inspiration.flatMap { p.friendshipEvents[$0] },
++                        let inputs: [Int?] = [p.birthEvent, p.studyEvent, inspiration.flatMap { p.friendshipEvents[$0] },
+@@ -411 +396 @@
+-                let yield = 370 + p.skill + (p.knowledge.contains(0) ? 70 : 0) + (p.knowledge.contains(7) ? 85 : 0)
++                let yield = 430 + p.skill + (p.knowledge.contains(0) ? 70 : 0) + (p.knowledge.contains(7) ? 85 : 0)
+@@ -495,2 +479,0 @@
+-            // Timber structures require maintenance. Financial stress and a
+-            // sustained labor shortage can close the last workshop.
+@@ -498,9 +480,0 @@
+-            let upkeep = 2 * p.schools + 3 * p.workshops + max(0, (p.housing - 54) / 8)
+-            if upkeep > p.treasury && p.workshops > 0 {
+-                p.workshopEvent = emit(.building, "A workshop closed in \(p.name)",
+-                                       "The council had \(p.treasury) coins against \(upkeep) in maintenance.", [], d, [p.workshopEvent])
+-                p.workshops -= 1
+-            }
+-            let paid = min(p.treasury,upkeep)
+-            p.treasury -= paid
+-            spent += paid
+@@ -588 +562 @@
+-                    let rate = max(8, 225 - pressure * 2 - districts[d].shortage * 2 + min(15, (p.wealth + q.wealth) / 8))
++                    let rate = max(8, 167 - pressure * 2 - districts[d].shortage * 2 + min(15, (p.wealth + q.wealth) / 8))
+@@ -606,0 +581 @@
++        let crossing = (p.home == 1 && d == 4) || (p.home == 4 && d == 1)
+@@ -608 +583 @@
+-                         [p.id], d, [cause, p.homeEvent, districts[d].housingEvent, p.partner == nil ? p.routeEvent : nil, p.partner == nil ? p.grantEvent : nil])
++                         [p.id], d, [cause, p.homeEvent, districts[d].housingEvent, crossing && p.partner == nil ? bridgeEvent : nil])
