@@ -15,8 +15,8 @@ By year 60, the two valleys are just **11 residents apart**. Look through the bi
 FRACTURE runs offline on **Apple silicon Macs with macOS 14 or later**. Install Xcode or Apple's Command Line Tools with the macOS SDK and a Swift compiler that supports Swift 5 language mode.
 
 ```sh
-git clone https://github.com/mmarufov/future.git
-cd future
+git clone https://github.com/mmarufov/fracture.git
+cd fracture
 ./build.sh
 open dist/Fracture.app
 ```
